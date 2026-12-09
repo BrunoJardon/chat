@@ -1,3 +1,6 @@
+pnpm --filter @chat/database build
+pnpm --filter @chat/types build
+pnpm --filter @chat/utils build
 pnpm -r run typecheck
 pnpm -r run lint
 pnpm -r run test
