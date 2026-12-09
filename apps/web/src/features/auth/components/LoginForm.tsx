@@ -33,7 +33,7 @@ export default function LoginForm() {
 
       {errors.root && <span>{errors.root.message}</span>}
       <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? 'Loging In' : 'Log In'}
+        {isSubmitting ? 'Logging In' : 'Log In'}
       </button>
     </form>
   );
