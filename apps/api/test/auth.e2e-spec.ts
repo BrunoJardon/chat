@@ -208,12 +208,12 @@ describe('Auth (e2e)', () => {
   });
 
   describe('POST /auth/logout', () => {
-    it('returns 200 and closes the session', async () => {
+    it('returns 204 and closes the session', async () => {
       const res = await request(app.getHttpServer())
         .post('/auth/logout')
         .send({ refreshToken: rotated.refreshToken });
 
-      expect(res.status).toBe(200);
+      expect(res.status).toBe(204);
     });
 
     it('rejects a refresh after logout with 401', async () => {

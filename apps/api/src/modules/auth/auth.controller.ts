@@ -42,7 +42,7 @@ export class AuthController {
 
   @Public()
   @Post('logout')
-  @HttpCode(HttpStatus.OK)
+  @HttpCode(HttpStatus.NO_CONTENT)
   logout(@Body() dto: LogoutDto) {
     return this.authService.logout(dto.refreshToken);
   }
