@@ -5,26 +5,35 @@ export default function AuthScreen() {
   const [isLogIn, setIsLogIn] = useState<boolean>(true);
 
   return (
-    <>
-      <h2 className="text-center">{isLogIn ? 'Log In' : 'Sign Up'}</h2>
-      <div className="m-auto w-64">{isLogIn ? <LoginForm /> : <RegisterForm />}</div>
-      <p>
-        {isLogIn ? (
-          <>
-            Don&apos;t have an account?{' '}
-            <button type="button" onClick={() => setIsLogIn(false)}>
-              Sign Up
-            </button>
-          </>
-        ) : (
-          <>
-            Already have an account?{' '}
-            <button type="button" onClick={() => setIsLogIn(true)}>
-              Log In
-            </button>
-          </>
-        )}
-      </p>
-    </>
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col px-6 pt-[10dvh]">
+      <h1 className="text-primary mb-2">Chat Self-Hosted</h1>
+      <h2 className="mb-8 text-2xl font-bold">
+        {isLogIn ? 'Welcome back!' : 'Create your account'}
+      </h2>
+      <div className="bg-surface border-foreground/10 mb-6 rounded-lg border">
+        <button
+          type="button"
+          role="tab"
+          onClick={() => setIsLogIn(true)}
+          className={
+            'w-[50%] cursor-pointer rounded-l-lg py-2 ' +
+            (isLogIn ? 'bg-background' : 'text-foreground/60')
+          }
+        >
+          Log In
+        </button>
+        <button
+          type="button"
+          onClick={() => setIsLogIn(false)}
+          className={
+            'w-[50%] cursor-pointer rounded-r-lg py-2 ' +
+            (!isLogIn ? 'bg-background' : 'text-foreground/60')
+          }
+        >
+          Sign Up
+        </button>
+      </div>
+      {isLogIn ? <LoginForm /> : <RegisterForm />}
+    </div>
   );
 }

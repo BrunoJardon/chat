@@ -2,18 +2,23 @@
 @import '@fontsource-variable/inter';
 
 :root {
-  color-scheme: dark;
+  --background: #f6f5f2;
+  --foreground: #1d1c1a;
 
-  --background: #1b1b23;
-  --foreground: #f2efff;
+  --primary: #2f5d50;
+  --danger: #b4432f;
+  --surface: #ffffff;
+}
 
-  --primary: #6366f1;
-  --secondary: #efefef;
-  --tertiary: #0ca4a5;
-  --neutral: #777680;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121614;
+    --foreground: #e6ebe8;
 
-  --online: #03c03c;
-  --offline: #777680;
+    --primary: #7fbfa8;
+    --danger: #f08a73;
+    --surface: #1b211e;
+  }
 }
 
 @theme inline {
@@ -21,12 +26,8 @@
   --color-foreground: var(--foreground);
 
   --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-tertiary: var(--tertiary);
-  --color-neutral: var(--neutral);
-
-  --color-online: var(--online);
-  --color-offline: var(--offline);
+  --color-danger: var(--danger);
+  --color-surface: var(--surface);
 }
 
 body {

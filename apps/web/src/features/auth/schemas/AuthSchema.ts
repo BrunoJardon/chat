@@ -1,14 +1,14 @@
 import * as z from 'zod';
 
 export const loginSchema = z.object({
-  email: z.email().max(254),
-  password: z.string().min(8).max(128),
+  email: z.email().max(254, 'Max 254 characters'),
+  password: z.string().min(8, 'Min 8 characters').max(128, 'Max 128 characters'),
 });
 
 export const registerSchema = loginSchema
   .extend({
-    name: z.string().min(3).max(40),
-    confirmPassword: z.string(),
+    name: z.string().min(3, 'Min 3 characters').max(40, 'Max 40 characters'),
+    confirmPassword: z.string().min(1, 'Confirm your password'),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'The passwords do not match',
