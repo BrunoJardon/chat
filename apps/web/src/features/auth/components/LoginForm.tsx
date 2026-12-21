@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { type LoginFormValues, loginSchema } from '../schemas/AuthSchema';
 import useAuth from '../hooks/useAuth';
 import { ApiError } from '@/shared/api/apiClient';
+import FormInput from './FormInput';
 
 export default function LoginForm() {
   const { logIn } = useAuth();
@@ -24,15 +25,30 @@ export default function LoginForm() {
   };
 
   return (
-    <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
-      <input {...register('email')} placeholder="Email" />
-      {errors.email && <span>{errors.email.message}</span>}
+    <form
+      className="bg-surface border-foreground/10 flex flex-col gap-5 rounded-lg border p-6"
+      onSubmit={handleSubmit(onSubmit)}
+    >
+      <FormInput
+        label="Email"
+        type="email"
+        register={register('email')}
+        error={errors.email?.message}
+      />
 
-      <input type="password" {...register('password')} placeholder="Password" />
-      {errors.password && <span>{errors.password.message}</span>}
+      <FormInput
+        type="password"
+        label="Password"
+        register={register('password')}
+        error={errors.password?.message}
+      />
 
-      {errors.root && <span>{errors.root.message}</span>}
-      <button type="submit" disabled={isSubmitting}>
+      {errors.root && <span className="text-danger">{errors.root.message}</span>}
+      <button
+        className="bg-primary text-background disabled:bg-primary/10 disabled:text-foreground rounded-md px-4 py-2.5"
+        type="submit"
+        disabled={isSubmitting}
+      >
         {isSubmitting ? 'Logging In' : 'Log In'}
       </button>
     </form>

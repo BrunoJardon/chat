@@ -3,6 +3,7 @@ import useAuth from '../hooks/useAuth';
 import { type RegisterFormValues, registerSchema } from '../schemas/AuthSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ApiError } from '@/shared/api/apiClient';
+import FormInput from './FormInput';
 
 export default function RegisterForm() {
   const { signUp } = useAuth();
@@ -26,26 +27,41 @@ export default function RegisterForm() {
   };
 
   return (
-    <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
-      <input type="text" {...register('name')} placeholder="Name/Alias" />
-      {errors.name && <span>{errors.name.message}</span>}
+    <form
+      className="bg-surface border-foreground/10 flex flex-col gap-5 rounded-lg border p-6"
+      onSubmit={handleSubmit(onSubmit)}
+    >
+      <FormInput label="Name" register={register('name')} error={errors.name?.message} />
 
-      <input {...register('email')} placeholder="Email" />
-      {errors.email && <span>{errors.email.message}</span>}
-
-      <input type="password" {...register('password')} placeholder="Password" />
-      {errors.password && <span>{errors.password.message}</span>}
-
-      <input
-        type="password"
-        {...register('confirmPassword')}
-        placeholder="Confirm password"
+      <FormInput
+        label="Email"
+        type="email"
+        register={register('email')}
+        error={errors.email?.message}
       />
-      {errors.confirmPassword && <span>{errors.confirmPassword?.message}</span>}
 
-      {errors.root && <span>{errors.root.message}</span>}
-      <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? 'Signing Up' : 'Sign Up'}
+      <FormInput
+        type="password"
+        label="Password"
+        hint="Min 8 characters"
+        register={register('password')}
+        error={errors.password?.message}
+      />
+
+      <FormInput
+        type="password"
+        label="Confirm password"
+        register={register('confirmPassword')}
+        error={errors.confirmPassword?.message}
+      />
+
+      {errors.root && <span className="text-danger">{errors.root.message}</span>}
+      <button
+        className="bg-primary text-background disabled:bg-primary/10 disabled:text-foreground rounded-md px-4 py-2.5"
+        type="submit"
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? 'Creating' : 'Create'}
       </button>
     </form>
   );
